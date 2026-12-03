@@ -262,7 +262,7 @@ end
 
 # ===================== Dependency checking =====================
 def check_command(cmd)
-  stdout, _stderr, status = Open3.capture3("which #{cmd}")
+  stdout, _stderr, status = Open3.capture3("which", cmd)
   status.success? && !stdout.strip.empty?
 end
 
@@ -308,16 +308,20 @@ def check_dependencies!
 end
 
 # ===================== Shell utils =====================
-def run_cmd(cmd, stdin_data: nil, show_progress: false, progress_msg: nil)
-  info "CMD: #{cmd}"
-  
+def run_cmd(args, stdin_data: nil, show_progress: false, progress_msg: nil)
+  info "CMD: #{args.join(' ')}"
+
+  run = lambda do
+    stdout, stderr, status = Open3.capture3(*args, stdin_data: stdin_data)
+    [stdout, stderr, status.success?]
+  rescue Errno::ENOENT => e
+    ["", e.message, false]
+  end
+
   if show_progress && progress_msg
     # Run command with progress indicator
-    thread = Thread.new do
-      stdout, stderr, status = Open3.capture3(cmd, stdin_data: stdin_data)
-      [stdout, stderr, status.success?]
-    end
-    
+    thread = Thread.new { run.call }
+
     # Show progress while command runs
     dots = 0
     print "#{progress_msg}"
@@ -329,22 +333,20 @@ def run_cmd(cmd, stdin_data: nil, show_progress: false, progress_msg: nil)
     puts "" # New line after completion
     thread.value
   else
-    stdout, stderr, status = Open3.capture3(cmd, stdin_data: stdin_data)
-    [stdout, stderr, status.success?]
+    run.call
   end
 end
 
 # ===================== PDF & OCR =====================
 def pdf_page_count(pdf)
-  out, _, ok = run_cmd(%(pdfinfo "#{pdf}"))
+  out, _, ok = run_cmd(["pdfinfo", pdf])
   return 0 unless ok
   m = out.match(/Pages:\s+(\d+)/)
   m ? m[1].to_i : 0
 end
 
 def pdftotext_page(pdf, page, out_txt)
-  cmd = %(pdftotext -enc UTF-8 -layout -nopgbrk -f #{page} -l #{page} "#{pdf}" "#{out_txt}")
-  _, _, ok = run_cmd(cmd)
+  _, _, ok = run_cmd(["pdftotext", "-enc", "UTF-8", "-layout", "-nopgbrk", "-f", page.to_s, "-l", page.to_s, pdf, out_txt])
   ok && File.exist?(out_txt)
 end
 
@@ -397,7 +399,7 @@ def ocrmypdf_once(pdf, ocr_langs)
   args += [pdf, ocr_pdf]
   
   say "Performing OCR on #{File.basename(pdf)} (using #{cpu_count} cores)..."
-  _, err, ok = run_cmd(args.map { |x| %("#{x}") }.join(" "), show_progress: true, progress_msg: "OCR in progress")
+  _, err, ok = run_cmd(args, show_progress: true, progress_msg: "OCR in progress")
   
   ok && File.exist?(ocr_pdf) ? ocr_pdf : nil
 end
@@ -818,17 +820,16 @@ end
 def write_exiftool(pdf, md)
   args = []
   title = md[:dc_title] || "#{md[:publication_name]} #{md[:pubdate]} (Issue #{md[:issue]})".strip
-  args << %Q{"-XMP-dc:Title=#{title}"}
-  args << %Q{"-XMP-prism:publicationName=#{md[:publication_name]}"} if md[:publication_name]
-  args << %Q{"-XMP-prism:publicationDate=#{md[:pubdate]}"} if md[:pubdate]
-  args << %Q{"-XMP-prism:issueIdentifier=#{md[:issue]}"} if md[:issue]
-  args << %Q{"-XMP-prism:volume=#{md[:volume]}"} if md[:volume]
-  args << %Q{"-XMP-prism:issn=#{md[:issn]}"} if md[:issn]
+  args << "-XMP-dc:Title=#{title}"
+  args << "-XMP-prism:publicationName=#{md[:publication_name]}" if md[:publication_name]
+  args << "-XMP-prism:publicationDate=#{md[:pubdate]}" if md[:pubdate]
+  args << "-XMP-prism:issueIdentifier=#{md[:issue]}" if md[:issue]
+  args << "-XMP-prism:volume=#{md[:volume]}" if md[:volume]
+  args << "-XMP-prism:issn=#{md[:issn]}" if md[:issn]
   keywords = [md[:publication_name], md[:year], md[:month], (md[:issue] && "Issue #{md[:issue]}")].compact.join("; ")
-  args << %Q{"-XMP-pdf:Keywords=#{keywords}"} unless keywords.empty?
+  args << "-XMP-pdf:Keywords=#{keywords}" unless keywords.empty?
   args << "-overwrite_original"
-  cmd = %(exiftool #{args.join(' ')} "#{pdf}")
-  _, stderr, ok = run_cmd(cmd)
+  _, stderr, ok = run_cmd(["exiftool", *args, pdf])
   warn "ExifTool error: #{stderr}" unless ok
   ok
 end
@@ -1187,7 +1188,7 @@ end
 
 # ===================== Tesseract languages =====================
 def tesseract_installed_languages
-  out, _, ok = run_cmd("tesseract --list-langs")
+  out, _, ok = run_cmd(["tesseract", "--list-langs"])
   return [] unless ok
   lines = out.split(/\r?\n/).map(&:strip)
   lines.reject { |l| l.empty? || l =~ /list of/i }
@@ -1238,8 +1239,7 @@ def pick_pdf_interactively(pdfs)
 end
 
 def clear_ocr_cache_for_file(base_dir, file)
-  sha = sha256_file(file)
-  path = ocr_cache_path(base_dir, sha)
+  path = ocr_cache_path(base_dir, File.basename(file))
   if File.exist?(path)
     FileUtils.rm_f(path)
     say "Deleted OCR cache for file: #{File.basename(file)}"
@@ -1400,7 +1400,7 @@ def ensure_cover_image(pdf, cover_path)
   Dir.mktmpdir("cover") do |tmp|
     prefix = File.join(tmp, "cover")
     # Produce cover image (first page only)
-    stdout, stderr, ok = run_cmd(%(pdftoppm -jpeg -f 1 -l 1 "#{pdf}" "#{prefix}"))
+    stdout, stderr, ok = run_cmd(["pdftoppm", "-jpeg", "-f", "1", "-l", "1", pdf, prefix])
     if ok
       # pdftoppm can create different filename patterns depending on version:
       # - cover-1.jpg (older versions)
