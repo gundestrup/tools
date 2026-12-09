@@ -22,7 +22,8 @@
 
 const _JEXEC = 1;
 error_reporting(E_ALL & ~E_DEPRECATED);
-ini_set('display_errors', 1);
+// CLI-only test bootstrap inside the container — visible errors are intentional
+ini_set('display_errors', 1); // nosemgrep: php.lang.security.search-active-debug.search-active-debug
 
 defined('JDEBUG') or define('JDEBUG', false);
 

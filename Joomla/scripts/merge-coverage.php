@@ -64,7 +64,8 @@ $dumpCount = 0;
 
 foreach ($dirs as $dir) {
     foreach (glob(rtrim($dir, '/') . '/*.cov') ?: [] as $covFile) {
-        $data = @unserialize((string) file_get_contents($covFile), ['allowed_classes' => false]);
+        // Local .cov dumps only; allowed_classes => false prevents object instantiation
+        $data = @unserialize((string) file_get_contents($covFile), ['allowed_classes' => false]); // nosemgrep: php.lang.security.unserialize-use.unserialize-use
 
         if (!is_array($data)) {
             continue;

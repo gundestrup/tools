@@ -45,14 +45,15 @@ trap 'rm -f "$COOKIE_FILE" "$RESULT_FILE"' EXIT
 # Build "element IN ('a','b') OR name LIKE '%x%'" from the env lists.
 build_ext_where() {
     local where="" quoted=""
+    local -a els likes
     if [[ -n "$ELEMENTS" ]]; then
-        local IFS=','
-        for el in $ELEMENTS; do quoted="${quoted}'${el}',"; done
+        IFS=',' read -ra els <<< "$ELEMENTS"
+        for el in "${els[@]}"; do quoted="${quoted}'${el}',"; done
         where="element IN (${quoted%,})"
     fi
     if [[ -n "$LIKES" ]]; then
-        local IFS=','
-        for l in $LIKES; do
+        IFS=',' read -ra likes <<< "$LIKES"
+        for l in "${likes[@]}"; do
             [[ -n "$where" ]] && where="$where OR "
             where="${where}name LIKE '${l}'"
         done
