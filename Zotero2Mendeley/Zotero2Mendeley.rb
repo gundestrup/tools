@@ -94,7 +94,7 @@ def convert_json(json_str)
     match = match_item(itemData)
 
     {
-      "id" => match ? Digest::MD5.hexdigest(match["title"]) : SecureRandom.uuid,
+      "id" => match ? Digest::SHA256.hexdigest(match["title"]) : SecureRandom.uuid,
       "itemData" => itemData
     }
   end
