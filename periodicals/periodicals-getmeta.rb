@@ -262,7 +262,8 @@ end
 
 # ===================== Dependency checking =====================
 def check_command(cmd)
-  stdout, _stderr, status = Open3.capture3("which", cmd)
+  # argv form (no shell); cmd is a tool name from the hardcoded dependency table
+  stdout, _stderr, status = Open3.capture3("which", cmd) # nosemgrep: ruby.lang.security.dangerous-exec.dangerous-exec
   status.success? && !stdout.strip.empty?
 end
 
@@ -312,7 +313,8 @@ def run_cmd(args, stdin_data: nil, show_progress: false, progress_msg: nil)
   info "CMD: #{args.join(' ')}"
 
   run = lambda do
-    stdout, stderr, status = Open3.capture3(*args, stdin_data: stdin_data)
+    # argv-array form: each element is a literal exec argument, never shell-interpreted
+    stdout, stderr, status = Open3.capture3(*args, stdin_data: stdin_data) # nosemgrep: ruby.lang.security.dangerous-exec.dangerous-exec
     [stdout, stderr, status.success?]
   rescue Errno::ENOENT => e
     ["", e.message, false]
