@@ -1,0 +1,733 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "adapter_height",
+        "expression": "20 mm",
+        "favorite": true,
+        "comment": "Overall adapter height"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_clearance",
+        "expression": "0 mm",
+        "favorite": true,
+        "comment": "Extra radial clearance on the internal bore"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_clearance",
+        "expression": "0 mm",
+        "favorite": true,
+        "comment": "Reduction in male bead radial height for print fit"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_bore_r",
+        "expression": "16.82500000 mm + inner_clearance",
+        "comment": "GL36 internal core radius, catalogue mid-band"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_pitch",
+        "expression": "4.00000000 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_width",
+        "expression": "2.70000000 mm",
+        "comment": "DIN profile width b = 0.675 P"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_r1",
+        "expression": "0.366 * inner_width",
+        "comment": "DIN large flank radius R1"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_r2",
+        "expression": "0.60000000 mm",
+        "comment": "DIN tabulated transition radius R2"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_depth",
+        "expression": "1.35000000 mm",
+        "comment": "Half the internal major-minor diameter difference"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_span",
+        "expression": "sqrt((inner_r1 + inner_r2)^2 - (inner_depth - inner_r1 - inner_r2)^2)",
+        "comment": "Half the axial width between tangent-arc roots"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_embed",
+        "expression": "0.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_core_r",
+        "expression": "20.97500000 mm",
+        "comment": "GL45 male core radius, catalogue mid-band"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_pitch",
+        "expression": "4.00000000 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_width",
+        "expression": "2.70000000 mm",
+        "comment": "DIN profile width b = 0.675 P"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_r1",
+        "expression": "0.366 * outer_width",
+        "comment": "DIN large flank radius R1"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_r2",
+        "expression": "0.60000000 mm",
+        "comment": "DIN tabulated transition radius R2"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_depth",
+        "expression": "1.35000000 mm - outer_clearance",
+        "comment": "Half the male major-minor diameter difference"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_span",
+        "expression": "sqrt((outer_r1 + outer_r2)^2 - (outer_depth - outer_r1 - outer_r2)^2)",
+        "comment": "Half the axial width between tangent-arc roots"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d2",
+        "expression": "43.51243557 mm",
+        "comment": "DIN pitch diameter d2 = d - P[sqrt(3)/2 + k(1-sqrt(3))]"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_lead",
+        "expression": "4.00000000 mm",
+        "comment": "Lead = 1 start(s) x pitch"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_lead",
+        "expression": "4.00000000 mm",
+        "comment": "Lead = 1 start(s) x pitch"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_helix_deg",
+        "expression": "1.67608273 deg",
+        "comment": "Helix angle atan(lead / (pi * d2))"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_embed",
+        "expression": "0.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_thickness",
+        "expression": "outer_core_r - inner_bore_r",
+        "comment": "Nominal wall between external core and internal bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "outer_core_r",
+        "height": "adapter_height",
+        "operation": "new",
+        "name": "gl45-external-core",
+        "body_name": "Adapter"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "position": [
+          0,
+          0,
+          "adapter_height"
+        ],
+        "diameter": "2 * inner_bore_r",
+        "name": "gl36-internal-bore"
+      }
+    },
+    {
+      "command": "sketch.create3d",
+      "params": {
+        "name": "internal-gl36-helix"
+      }
+    },
+    {
+      "command": "sketch.equation_curve",
+      "params": {
+        "sketch": "internal-gl36-helix",
+        "x": "inner_bore_r * cos(t * 360 + 0)",
+        "y": "inner_bore_r * sin(t * 360 + 0)",
+        "z": "-inner_span + inner_pitch * t",
+        "start": 0,
+        "end": "(adapter_height + 2 * inner_span) / (inner_pitch)",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "command": "construct.plane.along_path",
+      "params": {
+        "name": "internal-gl36-plane",
+        "path": {
+          "curve": "w1",
+          "sketch": "internal-gl36-helix"
+        },
+        "t": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "internal-gl36-plane",
+        "name": "internal-gl36-profile"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "inner_span * -1.00000000"
+        ],
+        "through": [
+          "-inner_depth * 0.10743053",
+          "inner_span * -0.75089313"
+        ],
+        "end": [
+          "-inner_depth * 0.37778617",
+          "inner_span * -0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-inner_depth * 0.37778617",
+          "inner_span * -0.62221383"
+        ],
+        "through": [
+          "-inner_depth * 1.00000000",
+          0
+        ],
+        "end": [
+          "-inner_depth * 0.37778617",
+          "inner_span * 0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-inner_depth * 0.37778617",
+          "inner_span * 0.62221383"
+        ],
+        "through": [
+          "-inner_depth * 0.10743053",
+          "inner_span * 0.75089313"
+        ],
+        "end": [
+          0,
+          "inner_span * 1.00000000"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "inner_span * 1.00000000"
+          ],
+          [
+            "inner_embed",
+            "inner_span"
+          ],
+          [
+            "inner_embed",
+            "-inner_span"
+          ],
+          [
+            0,
+            "inner_span * -1.00000000"
+          ]
+        ],
+        "closed": false,
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.sweep",
+      "params": {
+        "sketch": "internal-gl36-profile",
+        "path_sketch": "internal-gl36-helix",
+        "path": [
+          {
+            "curve": "w1",
+            "sketch": "internal-gl36-helix"
+          }
+        ],
+        "operation": "cut",
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "name": "internal-gl36-din-arc-profile"
+      }
+    },
+    {
+      "command": "sketch.create3d",
+      "params": {
+        "name": "external-gl45-helix"
+      }
+    },
+    {
+      "command": "sketch.equation_curve",
+      "params": {
+        "sketch": "external-gl45-helix",
+        "x": "outer_core_r * cos(t * 360 + 0)",
+        "y": "outer_core_r * sin(t * 360 + 0)",
+        "z": "outer_span + outer_pitch * t",
+        "start": 0,
+        "end": "(adapter_height - 2 * outer_span) / (outer_pitch)",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "command": "construct.plane.along_path",
+      "params": {
+        "name": "external-gl45-plane",
+        "path": {
+          "curve": "w1",
+          "sketch": "external-gl45-helix"
+        },
+        "t": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "external-gl45-plane",
+        "name": "external-gl45-profile"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "outer_span * -1.00000000"
+        ],
+        "through": [
+          "-outer_depth * 0.10743053",
+          "outer_span * -0.75089313"
+        ],
+        "end": [
+          "-outer_depth * 0.37778617",
+          "outer_span * -0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-outer_depth * 0.37778617",
+          "outer_span * -0.62221383"
+        ],
+        "through": [
+          "-outer_depth * 1.00000000",
+          0
+        ],
+        "end": [
+          "-outer_depth * 0.37778617",
+          "outer_span * 0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-outer_depth * 0.37778617",
+          "outer_span * 0.62221383"
+        ],
+        "through": [
+          "-outer_depth * 0.10743053",
+          "outer_span * 0.75089313"
+        ],
+        "end": [
+          0,
+          "outer_span * 1.00000000"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "outer_span * 1.00000000"
+          ],
+          [
+            "outer_embed",
+            "outer_span"
+          ],
+          [
+            "outer_embed",
+            "-outer_span"
+          ],
+          [
+            0,
+            "outer_span * -1.00000000"
+          ]
+        ],
+        "closed": false,
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.sweep",
+      "params": {
+        "sketch": "external-gl45-profile",
+        "path_sketch": "external-gl45-helix",
+        "path": [
+          {
+            "curve": "w1",
+            "sketch": "external-gl45-helix"
+          }
+        ],
+        "operation": "join",
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "name": "external-gl45-din-arc-profile"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "adapter_height",
+          "inner_clearance",
+          "outer_clearance",
+          "inner_bore_r",
+          "inner_pitch",
+          "inner_width",
+          "inner_r2",
+          "inner_depth",
+          "inner_lead",
+          "outer_core_r",
+          "outer_pitch",
+          "outer_width",
+          "outer_r2",
+          "outer_depth",
+          "outer_d2",
+          "outer_lead",
+          "outer_helix_deg"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Default",
+        "rename": "GL36in-GL45out-H20",
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL32in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_bore_r": "14.82500000 mm + inner_clearance",
+          "param:inner_pitch": "4.00000000 mm",
+          "param:inner_width": "2.70000000 mm",
+          "param:inner_r2": "0.60000000 mm",
+          "param:inner_depth": "1.35000000 mm",
+          "param:inner_lead": "4.00000000 mm",
+          "param:outer_core_r": "20.97500000 mm",
+          "param:outer_pitch": "4.00000000 mm",
+          "param:outer_width": "2.70000000 mm",
+          "param:outer_r2": "0.60000000 mm",
+          "param:outer_depth": "1.35000000 mm - outer_clearance",
+          "param:outer_d2": "43.51243557 mm",
+          "param:outer_lead": "4.00000000 mm",
+          "param:outer_helix_deg": "1.67608273 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL40in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_bore_r": "18.82500000 mm + inner_clearance",
+          "param:inner_pitch": "4.00000000 mm",
+          "param:inner_width": "2.70000000 mm",
+          "param:inner_r2": "0.60000000 mm",
+          "param:inner_depth": "1.35000000 mm",
+          "param:inner_lead": "4.00000000 mm",
+          "param:outer_core_r": "20.97500000 mm",
+          "param:outer_pitch": "4.00000000 mm",
+          "param:outer_width": "2.70000000 mm",
+          "param:outer_r2": "0.60000000 mm",
+          "param:outer_depth": "1.35000000 mm - outer_clearance",
+          "param:outer_d2": "43.51243557 mm",
+          "param:outer_lead": "4.00000000 mm",
+          "param:outer_helix_deg": "1.67608273 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL36in-GL56out-H24",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "24 mm",
+          "param:inner_bore_r": "16.82500000 mm + inner_clearance",
+          "param:inner_pitch": "4.00000000 mm",
+          "param:inner_width": "2.70000000 mm",
+          "param:inner_r2": "0.60000000 mm",
+          "param:inner_depth": "1.35000000 mm",
+          "param:inner_lead": "4.00000000 mm",
+          "param:outer_core_r": "26.47500000 mm",
+          "param:outer_pitch": "4.00000000 mm",
+          "param:outer_width": "2.70000000 mm",
+          "param:outer_r2": "0.60000000 mm",
+          "param:outer_depth": "1.32500000 mm - outer_clearance",
+          "param:outer_d2": "54.51243557 mm",
+          "param:outer_lead": "4.00000000 mm",
+          "param:outer_helix_deg": "1.33800645 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL45in-GL56out-H24",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "24 mm",
+          "param:inner_bore_r": "21.32500000 mm + inner_clearance",
+          "param:inner_pitch": "4.00000000 mm",
+          "param:inner_width": "2.70000000 mm",
+          "param:inner_r2": "0.60000000 mm",
+          "param:inner_depth": "1.35000000 mm",
+          "param:inner_lead": "4.00000000 mm",
+          "param:outer_core_r": "26.47500000 mm",
+          "param:outer_pitch": "4.00000000 mm",
+          "param:outer_width": "2.70000000 mm",
+          "param:outer_r2": "0.60000000 mm",
+          "param:outer_depth": "1.32500000 mm - outer_clearance",
+          "param:outer_d2": "54.51243557 mm",
+          "param:outer_lead": "4.00000000 mm",
+          "param:outer_helix_deg": "1.33800645 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL25x3.0in-GL32out-H16",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "16 mm",
+          "param:inner_bore_r": "11.61500000 mm + inner_clearance",
+          "param:inner_pitch": "3.00000000 mm",
+          "param:inner_width": "2.02500000 mm",
+          "param:inner_r2": "0.50000000 mm",
+          "param:inner_depth": "1.01000000 mm",
+          "param:inner_lead": "3.00000000 mm",
+          "param:outer_core_r": "14.47500000 mm",
+          "param:outer_pitch": "4.00000000 mm",
+          "param:outer_width": "2.70000000 mm",
+          "param:outer_r2": "0.60000000 mm",
+          "param:outer_depth": "1.35000000 mm - outer_clearance",
+          "param:outer_d2": "30.51243557 mm",
+          "param:outer_lead": "4.00000000 mm",
+          "param:outer_helix_deg": "2.38948325 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL28in-GL36out-H16",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "16 mm",
+          "param:inner_bore_r": "13.11500000 mm + inner_clearance",
+          "param:inner_pitch": "3.00000000 mm",
+          "param:inner_width": "2.02500000 mm",
+          "param:inner_r2": "0.50000000 mm",
+          "param:inner_depth": "1.01000000 mm",
+          "param:inner_lead": "3.00000000 mm",
+          "param:outer_core_r": "16.47500000 mm",
+          "param:outer_pitch": "4.00000000 mm",
+          "param:outer_width": "2.70000000 mm",
+          "param:outer_r2": "0.60000000 mm",
+          "param:outer_depth": "1.35000000 mm - outer_clearance",
+          "param:outer_d2": "34.51243557 mm",
+          "param:outer_lead": "4.00000000 mm",
+          "param:outer_helix_deg": "2.11280895 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL18in-GL25x3.0out-H14",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "14 mm",
+          "param:inner_bore_r": "8.11500000 mm + inner_clearance",
+          "param:inner_pitch": "3.00000000 mm",
+          "param:inner_width": "2.02500000 mm",
+          "param:inner_r2": "0.50000000 mm",
+          "param:inner_depth": "1.01000000 mm",
+          "param:inner_lead": "3.00000000 mm",
+          "param:outer_core_r": "11.36500000 mm",
+          "param:outer_pitch": "3.00000000 mm",
+          "param:outer_width": "2.02500000 mm",
+          "param:outer_r2": "0.50000000 mm",
+          "param:outer_depth": "1.01000000 mm - outer_clearance",
+          "param:outer_d2": "23.88432667 mm",
+          "param:outer_lead": "3.00000000 mm",
+          "param:outer_helix_deg": "2.28954805 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL22in-GL28out-H16",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "16 mm",
+          "param:inner_bore_r": "10.11500000 mm + inner_clearance",
+          "param:inner_pitch": "3.00000000 mm",
+          "param:inner_width": "2.02500000 mm",
+          "param:inner_r2": "0.50000000 mm",
+          "param:inner_depth": "1.01000000 mm",
+          "param:inner_lead": "3.00000000 mm",
+          "param:outer_core_r": "12.86500000 mm",
+          "param:outer_pitch": "3.00000000 mm",
+          "param:outer_width": "2.02500000 mm",
+          "param:outer_r2": "0.50000000 mm",
+          "param:outer_depth": "1.01000000 mm - outer_clearance",
+          "param:outer_d2": "26.88432667 mm",
+          "param:outer_lead": "3.00000000 mm",
+          "param:outer_helix_deg": "2.03428738 deg"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "GL36in-GL45out-H20"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5149 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "adapter_height",
+        "expression": "20 mm",
+        "favorite": true,
+        "comment": "Overall adapter height"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_clearance",
+        "expression": "0 mm",
+        "favorite": true,
+        "comment": "Extra radial clearance on the internal bore"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_clearance",
+        "expression": "0 mm",
+        "favorite": true,
+        "comment": "Reduction in male bead radial height for print fit"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_d",
+        "unit": "",
+        "expression": "36",
+        "favorite": true,
+        "comment": "GL designation number selecting the internal thread (drives config rules)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_p",
+        "unit": "",
+        "expression": "4",
+        "favorite": true,
+        "comment": "Internal pitch selector; distinguishes GL25x3.0/GL25x3.5"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "unit": "",
+        "expression": "45",
+        "favorite": true,
+        "comment": "GL designation number selecting the male thread"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_p",
+        "unit": "",
+        "expression": "4",
+        "favorite": true,
+        "comment": "Male pitch selector; distinguishes GL25x3.0/GL25x3.5"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_starts",
+        "unit": "",
+        "expression": "1",
+        "comment": "Thread starts; geometry is fixed at generation, change only documents the lead"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_starts",
+        "unit": "",
+        "expression": "1",
+        "comment": "Thread starts; geometry is fixed at generation, change only documents the lead"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_core_r",
+        "expression": "16.82500000 mm",
+        "comment": "Internal minor/core radius D1/2, catalogue mid-band"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_pitch",
+        "expression": "4.00000000 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_width",
+        "expression": "2.70000000 mm",
+        "comment": "DIN profile width b = 0.675 P"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_r2",
+        "expression": "0.60000000 mm",
+        "comment": "DIN tabulated transition radius R2"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_bore_r",
+        "expression": "inner_core_r + inner_clearance",
+        "comment": "Working bore radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_depth",
+        "expression": "1.35000000 mm",
+        "comment": "Radial thread depth c (driven per size by rules)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_root_r",
+        "expression": "inner_core_r + inner_depth",
+        "comment": "Internal groove root radius D/2 = core + depth"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_r1",
+        "expression": "0.366 * inner_width",
+        "comment": "DIN large flank radius R1"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_span",
+        "expression": "sqrt((inner_r1 + inner_r2)^2 - (inner_depth - inner_r1 - inner_r2)^2)",
+        "comment": "Half the axial width between tangent-arc roots"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_lead",
+        "expression": "inner_pitch * inner_starts",
+        "comment": "Lead = starts x pitch"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_embed",
+        "expression": "0.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_core_r",
+        "expression": "20.97500000 mm",
+        "comment": "Male minor/core radius d1/2, catalogue mid-band"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_nominal_d",
+        "expression": "outer_d * 1 mm",
+        "comment": "GL designation diameter d = selector x 1 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_pitch",
+        "expression": "4.00000000 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_width",
+        "expression": "2.70000000 mm",
+        "comment": "DIN profile width b = 0.675 P"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_r2",
+        "expression": "0.60000000 mm",
+        "comment": "DIN tabulated transition radius R2"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_depth",
+        "expression": "1.35000000 mm - outer_clearance",
+        "comment": "Radial bead height c (driven per size by rules)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_crest_r",
+        "expression": "outer_core_r + outer_depth",
+        "comment": "Male bead crest radius d/2 = core + depth"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_r1",
+        "expression": "0.366 * outer_width",
+        "comment": "DIN large flank radius R1"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_span",
+        "expression": "sqrt((outer_r1 + outer_r2)^2 - (outer_depth - outer_r1 - outer_r2)^2)",
+        "comment": "Half the axial width between tangent-arc roots"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d2",
+        "expression": "outer_nominal_d - outer_pitch * 0.8660254 + outer_width * 0.7320508",
+        "comment": "DIN pitch diameter d2 = d - P[sqrt3/2 + k(1-sqrt3)]"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_lead",
+        "expression": "outer_pitch * outer_starts",
+        "comment": "Lead = starts x pitch"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_helix_deg",
+        "expression": "atan(outer_lead / (pi * outer_d2))",
+        "comment": "Helix angle atan(lead / (pi * d2)); atan returns deg"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_embed",
+        "expression": "0.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_thickness",
+        "expression": "outer_core_r - inner_bore_r",
+        "comment": "Nominal wall between external core and internal bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "outer_core_r",
+        "height": "adapter_height",
+        "operation": "new",
+        "name": "gl45-external-core",
+        "body_name": "Adapter"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "position": [
+          0,
+          0,
+          "adapter_height"
+        ],
+        "diameter": "2 * inner_bore_r",
+        "name": "gl36-internal-bore"
+      }
+    },
+    {
+      "command": "sketch.create3d",
+      "params": {
+        "name": "internal-gl36-helix"
+      }
+    },
+    {
+      "command": "sketch.equation_curve",
+      "params": {
+        "sketch": "internal-gl36-helix",
+        "x": "inner_bore_r * cos(t * 360 + 0)",
+        "y": "inner_bore_r * sin(t * 360 + 0)",
+        "z": "-inner_span + inner_pitch * t",
+        "start": 0,
+        "end": "(adapter_height + 2 * inner_span) / (inner_pitch)",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "command": "construct.plane.along_path",
+      "params": {
+        "name": "internal-gl36-plane",
+        "path": {
+          "curve": "w1",
+          "sketch": "internal-gl36-helix"
+        },
+        "t": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "internal-gl36-plane",
+        "name": "internal-gl36-profile"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "inner_span * -1.00000000"
+        ],
+        "through": [
+          "-inner_depth * 0.10743053",
+          "inner_span * -0.75089313"
+        ],
+        "end": [
+          "-inner_depth * 0.37778617",
+          "inner_span * -0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-inner_depth * 0.37778617",
+          "inner_span * -0.62221383"
+        ],
+        "through": [
+          "-inner_depth * 1.00000000",
+          0
+        ],
+        "end": [
+          "-inner_depth * 0.37778617",
+          "inner_span * 0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-inner_depth * 0.37778617",
+          "inner_span * 0.62221383"
+        ],
+        "through": [
+          "-inner_depth * 0.10743053",
+          "inner_span * 0.75089313"
+        ],
+        "end": [
+          0,
+          "inner_span * 1.00000000"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "inner_span * 1.00000000"
+          ],
+          [
+            "inner_embed",
+            "inner_span"
+          ],
+          [
+            "inner_embed",
+            "-inner_span"
+          ],
+          [
+            0,
+            "inner_span * -1.00000000"
+          ]
+        ],
+        "closed": false,
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.sweep",
+      "params": {
+        "sketch": "internal-gl36-profile",
+        "path_sketch": "internal-gl36-helix",
+        "path": [
+          {
+            "curve": "w1",
+            "sketch": "internal-gl36-helix"
+          }
+        ],
+        "operation": "cut",
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "name": "internal-gl36-din-arc-profile"
+      }
+    },
+    {
+      "command": "sketch.create3d",
+      "params": {
+        "name": "external-gl45-helix"
+      }
+    },
+    {
+      "command": "sketch.equation_curve",
+      "params": {
+        "sketch": "external-gl45-helix",
+        "x": "outer_core_r * cos(t * 360 + 0)",
+        "y": "outer_core_r * sin(t * 360 + 0)",
+        "z": "outer_span + outer_pitch * t",
+        "start": 0,
+        "end": "(adapter_height - 2 * outer_span) / (outer_pitch)",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "command": "construct.plane.along_path",
+      "params": {
+        "name": "external-gl45-plane",
+        "path": {
+          "curve": "w1",
+          "sketch": "external-gl45-helix"
+        },
+        "t": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "external-gl45-plane",
+        "name": "external-gl45-profile"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "outer_span * -1.00000000"
+        ],
+        "through": [
+          "-outer_depth * 0.10743053",
+          "outer_span * -0.75089313"
+        ],
+        "end": [
+          "-outer_depth * 0.37778617",
+          "outer_span * -0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-outer_depth * 0.37778617",
+          "outer_span * -0.62221383"
+        ],
+        "through": [
+          "-outer_depth * 1.00000000",
+          0
+        ],
+        "end": [
+          "-outer_depth * 0.37778617",
+          "outer_span * 0.62221383"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "-outer_depth * 0.37778617",
+          "outer_span * 0.62221383"
+        ],
+        "through": [
+          "-outer_depth * 0.10743053",
+          "outer_span * 0.75089313"
+        ],
+        "end": [
+          0,
+          "outer_span * 1.00000000"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "outer_span * 1.00000000"
+          ],
+          [
+            "outer_embed",
+            "outer_span"
+          ],
+          [
+            "outer_embed",
+            "-outer_span"
+          ],
+          [
+            0,
+            "outer_span * -1.00000000"
+          ]
+        ],
+        "closed": false,
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.sweep",
+      "params": {
+        "sketch": "external-gl45-profile",
+        "path_sketch": "external-gl45-helix",
+        "path": [
+          {
+            "curve": "w1",
+            "sketch": "external-gl45-helix"
+          }
+        ],
+        "operation": "join",
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "name": "external-gl45-din-arc-profile"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "adapter_height",
+          "inner_clearance",
+          "outer_clearance",
+          "inner_d",
+          "inner_p",
+          "outer_d",
+          "outer_p",
+          "inner_starts",
+          "outer_starts",
+          "inner_pitch",
+          "inner_width",
+          "inner_r2",
+          "inner_depth",
+          "inner_core_r",
+          "outer_pitch",
+          "outer_width",
+          "outer_r2",
+          "outer_depth",
+          "outer_core_r"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Default",
+        "rename": "GL36in-GL45out-H20",
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "limit-inner-d",
+            "name": "valid inner GL designations",
+            "condition": {
+              "type": "always"
+            },
+            "effect": {
+              "type": "allow_parameter_values",
+              "parameter": "inner_d",
+              "expressions": [
+                "8",
+                "10",
+                "12",
+                "14",
+                "16",
+                "18",
+                "20",
+                "22",
+                "25",
+                "28",
+                "32",
+                "36",
+                "38",
+                "40",
+                "45",
+                "50",
+                "56",
+                "63",
+                "70",
+                "80",
+                "90",
+                "100",
+                "112",
+                "125"
+              ]
+            },
+            "enforce_on_edit": true
+          },
+          {
+            "id": "limit-outer-d",
+            "name": "valid outer GL designations",
+            "condition": {
+              "type": "always"
+            },
+            "effect": {
+              "type": "allow_parameter_values",
+              "parameter": "outer_d",
+              "expressions": [
+                "8",
+                "10",
+                "12",
+                "14",
+                "16",
+                "18",
+                "20",
+                "22",
+                "25",
+                "28",
+                "32",
+                "36",
+                "38",
+                "40",
+                "45",
+                "50",
+                "56",
+                "63",
+                "70",
+                "80",
+                "90",
+                "100",
+                "112",
+                "125"
+              ]
+            },
+            "enforce_on_edit": true
+          },
+          {
+            "id": "limit-inner-p",
+            "name": "valid inner pitches",
+            "condition": {
+              "type": "always"
+            },
+            "effect": {
+              "type": "allow_parameter_values",
+              "parameter": "inner_p",
+              "expressions": [
+                "2",
+                "2.5",
+                "3",
+                "3.5",
+                "4",
+                "4.23",
+                "5"
+              ]
+            },
+            "enforce_on_edit": true
+          },
+          {
+            "id": "limit-outer-p",
+            "name": "valid outer pitches",
+            "condition": {
+              "type": "always"
+            },
+            "effect": {
+              "type": "allow_parameter_values",
+              "parameter": "outer_p",
+              "expressions": [
+                "2",
+                "2.5",
+                "3",
+                "3.5",
+                "4",
+                "4.23",
+                "5"
+              ]
+            },
+            "enforce_on_edit": true
+          },
+          {
+            "id": "range-height",
+            "name": "adapter height range",
+            "condition": {
+              "type": "always"
+            },
+            "effect": {
+              "type": "parameter_range",
+              "parameter": "adapter_height",
+              "minimum": "6 mm",
+              "maximum": "100 mm"
+            },
+            "enforce_on_edit": true
+          },
+          {
+            "id": "range-wall",
+            "name": "positive adapter wall",
+            "condition": {
+              "type": "always"
+            },
+            "effect": {
+              "type": "parameter_range",
+              "parameter": "wall_thickness",
+              "minimum": "1 mm",
+              "maximum": "200 mm"
+            },
+            "enforce_on_edit": true
+          },
+          {
+            "id": "inner-GL8-pitch",
+            "name": "inner GL8: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "2.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL8-width",
+            "name": "inner GL8: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "1.40000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL8-r2",
+            "name": "inner GL8: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.30000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL8-depth",
+            "name": "inner GL8: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "0.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL8-core_r",
+            "name": "inner GL8: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "3.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL8-pitch",
+            "name": "outer GL8: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "2.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL8-width",
+            "name": "outer GL8: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "1.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL8-r2",
+            "name": "outer GL8: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.30000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL8-depth",
+            "name": "outer GL8: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "0.70000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL8-core_r",
+            "name": "outer GL8: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "3.21250000 mm"
+            }
+          },
+          {
+            "id": "inner-GL10-pitch",
+            "name": "inner GL10: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "2.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL10-width",
+            "name": "inner GL10: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "1.40000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL10-r2",
+            "name": "inner GL10: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.30000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL10-depth",
+            "name": "inner GL10: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "0.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL10-core_r",
+            "name": "inner GL10: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "4.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL10-pitch",
+            "name": "outer GL10: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "2.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL10-width",
+            "name": "outer GL10: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "1.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL10-r2",
+            "name": "outer GL10: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.30000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL10-depth",
+            "name": "outer GL10: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "0.70000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL10-core_r",
+            "name": "outer GL10: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "4.21250000 mm"
+            }
+          },
+          {
+            "id": "inner-GL12-pitch",
+            "name": "inner GL12: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "2.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL12-width",
+            "name": "inner GL12: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "1.40000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL12-r2",
+            "name": "inner GL12: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.30000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL12-depth",
+            "name": "inner GL12: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "0.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL12-core_r",
+            "name": "inner GL12: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "5.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL12-pitch",
+            "name": "outer GL12: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "2.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL12-width",
+            "name": "outer GL12: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "1.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL12-r2",
+            "name": "outer GL12: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.30000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL12-depth",
+            "name": "outer GL12: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "0.70000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL12-core_r",
+            "name": "outer GL12: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "5.21250000 mm"
+            }
+          },
+          {
+            "id": "inner-GL14-pitch",
+            "name": "inner GL14: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "2.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL14-width",
+            "name": "inner GL14: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "1.68750000 mm"
+            }
+          },
+          {
+            "id": "inner-GL14-r2",
+            "name": "inner GL14: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.40000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL14-depth",
+            "name": "inner GL14: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "0.84000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL14-core_r",
+            "name": "inner GL14: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "6.27250000 mm"
+            }
+          },
+          {
+            "id": "outer-GL14-pitch",
+            "name": "outer GL14: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "2.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL14-width",
+            "name": "outer GL14: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "1.68750000 mm"
+            }
+          },
+          {
+            "id": "outer-GL14-r2",
+            "name": "outer GL14: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL14-depth",
+            "name": "outer GL14: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "0.84000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL14-core_r",
+            "name": "outer GL14: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "6.06000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL16-pitch",
+            "name": "inner GL16: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "2.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL16-width",
+            "name": "inner GL16: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "1.68750000 mm"
+            }
+          },
+          {
+            "id": "inner-GL16-r2",
+            "name": "inner GL16: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.40000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL16-depth",
+            "name": "inner GL16: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "0.84000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL16-core_r",
+            "name": "inner GL16: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "7.27250000 mm"
+            }
+          },
+          {
+            "id": "outer-GL16-pitch",
+            "name": "outer GL16: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "2.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL16-width",
+            "name": "outer GL16: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "1.68750000 mm"
+            }
+          },
+          {
+            "id": "outer-GL16-r2",
+            "name": "outer GL16: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.40000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL16-depth",
+            "name": "outer GL16: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "0.84000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL16-core_r",
+            "name": "outer GL16: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "7.06000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL18-pitch",
+            "name": "inner GL18: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL18-width",
+            "name": "inner GL18: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL18-r2",
+            "name": "inner GL18: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL18-depth",
+            "name": "inner GL18: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.01000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL18-core_r",
+            "name": "inner GL18: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "8.11500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL18-pitch",
+            "name": "outer GL18: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL18-width",
+            "name": "outer GL18: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL18-r2",
+            "name": "outer GL18: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.50000000 mm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "outer-GL18-depth",
+            "name": "outer GL18: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.01000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL18-core_r",
+            "name": "outer GL18: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "7.86500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL20-pitch",
+            "name": "inner GL20: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL20-width",
+            "name": "inner GL20: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL20-r2",
+            "name": "inner GL20: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL20-depth",
+            "name": "inner GL20: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.01000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL20-core_r",
+            "name": "inner GL20: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "9.11500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL20-pitch",
+            "name": "outer GL20: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL20-width",
+            "name": "outer GL20: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL20-r2",
+            "name": "outer GL20: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL20-depth",
+            "name": "outer GL20: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.01000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL20-core_r",
+            "name": "outer GL20: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "8.86500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL22-pitch",
+            "name": "inner GL22: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL22-width",
+            "name": "inner GL22: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL22-r2",
+            "name": "inner GL22: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL22-depth",
+            "name": "inner GL22: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.01000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL22-core_r",
+            "name": "inner GL22: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "10.11500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL22-pitch",
+            "name": "outer GL22: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL22-width",
+            "name": "outer GL22: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL22-r2",
+            "name": "outer GL22: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL22-depth",
+            "name": "outer GL22: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.01000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL22-core_r",
+            "name": "outer GL22: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "9.86500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.0-pitch",
+            "name": "inner GL25x3.0: pitch",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.0-width",
+            "name": "inner GL25x3.0: profile width b",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.0-r2",
+            "name": "inner GL25x3.0: transition radius R2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.0-depth",
+            "name": "inner GL25x3.0: thread depth c",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.01000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.0-core_r",
+            "name": "inner GL25x3.0: core radius D1/2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "11.61500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.0-pitch",
+            "name": "outer GL25x3.0: pitch",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.0-width",
+            "name": "outer GL25x3.0: profile width b",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.0-r2",
+            "name": "outer GL25x3.0: transition radius R2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.0-depth",
+            "name": "outer GL25x3.0: bead height c",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.01000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL25x3.0-core_r",
+            "name": "outer GL25x3.0: core radius d1/2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "11.36500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.5-pitch",
+            "name": "inner GL25x3.5: pitch",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "3.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.5-width",
+            "name": "inner GL25x3.5: profile width b",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.36250000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.5-r2",
+            "name": "inner GL25x3.5: transition radius R2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.5-depth",
+            "name": "inner GL25x3.5: thread depth c",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.18000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL25x3.5-core_r",
+            "name": "inner GL25x3.5: core radius D1/2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "11.44500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.5-pitch",
+            "name": "outer GL25x3.5: pitch",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "3.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.5-width",
+            "name": "outer GL25x3.5: profile width b",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.36250000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.5-r2",
+            "name": "outer GL25x3.5: transition radius R2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL25x3.5-depth",
+            "name": "outer GL25x3.5: bead height c",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.18000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL25x3.5-core_r",
+            "name": "outer GL25x3.5: core radius d1/2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "25"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "3.5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "11.19500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL28-pitch",
+            "name": "inner GL28: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL28-width",
+            "name": "inner GL28: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL28-r2",
+            "name": "inner GL28: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL28-depth",
+            "name": "inner GL28: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.01000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL28-core_r",
+            "name": "inner GL28: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "13.11500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL28-pitch",
+            "name": "outer GL28: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL28-width",
+            "name": "outer GL28: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.02500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL28-r2",
+            "name": "outer GL28: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.50000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL28-depth",
+            "name": "outer GL28: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.01000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL28-core_r",
+            "name": "outer GL28: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "12.86500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL32-pitch",
+            "name": "inner GL32: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL32-width",
+            "name": "inner GL32: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL32-r2",
+            "name": "inner GL32: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL32-depth",
+            "name": "inner GL32: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.35000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL32-core_r",
+            "name": "inner GL32: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "14.82500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL32-pitch",
+            "name": "outer GL32: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL32-width",
+            "name": "outer GL32: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL32-r2",
+            "name": "outer GL32: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL32-depth",
+            "name": "outer GL32: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.35000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL32-core_r",
+            "name": "outer GL32: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "14.47500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL36-pitch",
+            "name": "inner GL36: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL36-width",
+            "name": "inner GL36: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.70000000 mm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "inner-GL36-r2",
+            "name": "inner GL36: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL36-depth",
+            "name": "inner GL36: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.35000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL36-core_r",
+            "name": "inner GL36: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "16.82500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL36-pitch",
+            "name": "outer GL36: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL36-width",
+            "name": "outer GL36: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL36-r2",
+            "name": "outer GL36: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL36-depth",
+            "name": "outer GL36: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.35000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL36-core_r",
+            "name": "outer GL36: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "16.47500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL40-pitch",
+            "name": "inner GL40: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL40-width",
+            "name": "inner GL40: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL40-r2",
+            "name": "inner GL40: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL40-depth",
+            "name": "inner GL40: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.35000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL40-core_r",
+            "name": "inner GL40: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "18.82500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL40-pitch",
+            "name": "outer GL40: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL40-width",
+            "name": "outer GL40: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL40-r2",
+            "name": "outer GL40: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL40-depth",
+            "name": "outer GL40: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.35000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL40-core_r",
+            "name": "outer GL40: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "18.47500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL45-pitch",
+            "name": "inner GL45: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL45-width",
+            "name": "inner GL45: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL45-r2",
+            "name": "inner GL45: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL45-depth",
+            "name": "inner GL45: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.35000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL45-core_r",
+            "name": "inner GL45: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "21.32500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL45-pitch",
+            "name": "outer GL45: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL45-width",
+            "name": "outer GL45: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL45-r2",
+            "name": "outer GL45: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL45-depth",
+            "name": "outer GL45: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.35000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL45-core_r",
+            "name": "outer GL45: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "20.97500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL50-pitch",
+            "name": "inner GL50: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL50-width",
+            "name": "inner GL50: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL50-r2",
+            "name": "inner GL50: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL50-depth",
+            "name": "inner GL50: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.35000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL50-core_r",
+            "name": "inner GL50: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "23.92500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL50-pitch",
+            "name": "outer GL50: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL50-width",
+            "name": "outer GL50: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL50-r2",
+            "name": "outer GL50: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL50-depth",
+            "name": "outer GL50: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.35000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL50-core_r",
+            "name": "outer GL50: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "23.45000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL56-pitch",
+            "name": "inner GL56: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL56-width",
+            "name": "inner GL56: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL56-r2",
+            "name": "inner GL56: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL56-depth",
+            "name": "inner GL56: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.35000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL56-core_r",
+            "name": "inner GL56: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "26.92500000 mm"
+            }
+          },
+          {
+            "id": "outer-GL56-pitch",
+            "name": "outer GL56: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "4.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL56-width",
+            "name": "outer GL56: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "2.70000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL56-r2",
+            "name": "outer GL56: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.60000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL56-depth",
+            "name": "outer GL56: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.32500000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL56-core_r",
+            "name": "outer GL56: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "26.47500000 mm"
+            }
+          },
+          {
+            "id": "inner-GL63-pitch",
+            "name": "inner GL63: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL63-width",
+            "name": "inner GL63: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL63-r2",
+            "name": "inner GL63: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL63-depth",
+            "name": "inner GL63: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL63-core_r",
+            "name": "inner GL63: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "30.35000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL63-pitch",
+            "name": "outer GL63: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL63-width",
+            "name": "outer GL63: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL63-r2",
+            "name": "outer GL63: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL63-depth",
+            "name": "outer GL63: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.50000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL63-core_r",
+            "name": "outer GL63: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "29.75000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL70-pitch",
+            "name": "inner GL70: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL70-width",
+            "name": "inner GL70: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL70-r2",
+            "name": "inner GL70: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL70-depth",
+            "name": "inner GL70: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL70-core_r",
+            "name": "inner GL70: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "33.85000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL70-pitch",
+            "name": "outer GL70: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "outer-GL70-width",
+            "name": "outer GL70: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL70-r2",
+            "name": "outer GL70: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL70-depth",
+            "name": "outer GL70: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.50000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL70-core_r",
+            "name": "outer GL70: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "70"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "33.25000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL80-pitch",
+            "name": "inner GL80: pitch",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL80-width",
+            "name": "inner GL80: profile width b",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL80-r2",
+            "name": "inner GL80: transition radius R2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL80-depth",
+            "name": "inner GL80: thread depth c",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL80-core_r",
+            "name": "inner GL80: core radius D1/2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "inner_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "inner_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "38.85000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL80-pitch",
+            "name": "outer GL80: pitch",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL80-width",
+            "name": "outer GL80: profile width b",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL80-r2",
+            "name": "outer GL80: transition radius R2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL80-depth",
+            "name": "outer GL80: bead height c",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.50000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL80-core_r",
+            "name": "outer GL80: core radius d1/2",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "parameter",
+                  "parameter": "outer_d",
+                  "operator": "eq",
+                  "expression": "80"
+                },
+                {
+                  "type": "parameter",
+                  "parameter": "outer_p",
+                  "operator": "eq",
+                  "expression": "5"
+                }
+              ]
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "38.25000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL90-pitch",
+            "name": "inner GL90: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL90-width",
+            "name": "inner GL90: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL90-r2",
+            "name": "inner GL90: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL90-depth",
+            "name": "inner GL90: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL90-core_r",
+            "name": "inner GL90: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "43.85000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL90-pitch",
+            "name": "outer GL90: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL90-width",
+            "name": "outer GL90: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL90-r2",
+            "name": "outer GL90: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL90-depth",
+            "name": "outer GL90: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.50000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL90-core_r",
+            "name": "outer GL90: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "90"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "43.25000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL100-pitch",
+            "name": "inner GL100: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL100-width",
+            "name": "inner GL100: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL100-r2",
+            "name": "inner GL100: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL100-depth",
+            "name": "inner GL100: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL100-core_r",
+            "name": "inner GL100: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "48.85000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL100-pitch",
+            "name": "outer GL100: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL100-width",
+            "name": "outer GL100: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL100-r2",
+            "name": "outer GL100: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL100-depth",
+            "name": "outer GL100: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "-0.75000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL100-core_r",
+            "name": "outer GL100: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "100"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "48.20000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL112-pitch",
+            "name": "inner GL112: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL112-width",
+            "name": "inner GL112: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL112-r2",
+            "name": "inner GL112: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL112-depth",
+            "name": "inner GL112: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL112-core_r",
+            "name": "inner GL112: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "54.85000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL112-pitch",
+            "name": "outer GL112: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL112-width",
+            "name": "outer GL112: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL112-r2",
+            "name": "outer GL112: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL112-depth",
+            "name": "outer GL112: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.25000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL112-core_r",
+            "name": "outer GL112: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "112"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "54.45000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL125-pitch",
+            "name": "inner GL125: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL125-width",
+            "name": "inner GL125: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL125-r2",
+            "name": "inner GL125: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL125-depth",
+            "name": "inner GL125: thread depth c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_depth",
+              "expression": "1.50000000 mm"
+            }
+          },
+          {
+            "id": "inner-GL125-core_r",
+            "name": "inner GL125: core radius D1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "inner_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "inner_core_r",
+              "expression": "61.35000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL125-pitch",
+            "name": "outer GL125: pitch",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_pitch",
+              "expression": "5.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL125-width",
+            "name": "outer GL125: profile width b",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_width",
+              "expression": "3.00000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL125-r2",
+            "name": "outer GL125: transition radius R2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_r2",
+              "expression": "0.80000000 mm"
+            }
+          },
+          {
+            "id": "outer-GL125-depth",
+            "name": "outer GL125: bead height c",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_depth",
+              "expression": "1.50000000 mm - outer_clearance"
+            }
+          },
+          {
+            "id": "outer-GL125-core_r",
+            "name": "outer GL125: core radius d1/2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "outer_d",
+              "operator": "eq",
+              "expression": "125"
+            },
+            "effect": {
+              "type": "drive_parameter",
+              "parameter": "outer_core_r",
+              "expression": "60.70000000 mm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL36in-GL40out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "36",
+          "param:inner_p": "4",
+          "param:outer_d": "40",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL32in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "32",
+          "param:inner_p": "4",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL40in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "40",
+          "param:inner_p": "4",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL32in-GL40out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "32",
+          "param:inner_p": "4",
+          "param:outer_d": "40",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL32in-GL36out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "32",
+          "param:inner_p": "4",
+          "param:outer_d": "36",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL28in-GL36out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "28",
+          "param:inner_p": "3",
+          "param:outer_d": "36",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL36in-GL50out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "36",
+          "param:inner_p": "4",
+          "param:outer_d": "50",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL40in-GL50out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "40",
+          "param:inner_p": "4",
+          "param:outer_d": "50",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL32in-GL50out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "32",
+          "param:inner_p": "4",
+          "param:outer_d": "50",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL45in-GL50out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "45",
+          "param:inner_p": "4",
+          "param:outer_d": "50",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL28in-GL40out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "28",
+          "param:inner_p": "3",
+          "param:outer_d": "40",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL28in-GL50out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "28",
+          "param:inner_p": "3",
+          "param:outer_d": "50",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL28in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "28",
+          "param:inner_p": "3",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL25x3.0in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "25",
+          "param:inner_p": "3",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL25x3.5in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "25",
+          "param:inner_p": "3.5",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL22in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "22",
+          "param:inner_p": "3",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL20in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "20",
+          "param:inner_p": "3",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL18in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "18",
+          "param:inner_p": "3",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL16in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "16",
+          "param:inner_p": "2.5",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL14in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "14",
+          "param:inner_p": "2.5",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL12in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "12",
+          "param:inner_p": "2",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL10in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "10",
+          "param:inner_p": "2",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL8in-GL45out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "8",
+          "param:inner_p": "2",
+          "param:outer_d": "45",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL25x3.0in-GL32out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "25",
+          "param:inner_p": "3",
+          "param:outer_d": "32",
+          "param:outer_p": "4"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL16in-GL20out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "16",
+          "param:inner_p": "2.5",
+          "param:outer_d": "20",
+          "param:outer_p": "3"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL14in-GL18out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "14",
+          "param:inner_p": "2.5",
+          "param:outer_d": "18",
+          "param:outer_p": "3"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL12in-GL16out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "12",
+          "param:inner_p": "2",
+          "param:outer_d": "16",
+          "param:outer_p": "2.5"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "GL10in-GL14out-H20",
+        "from": "GL36in-GL45out-H20",
+        "values": {
+          "param:adapter_height": "20 mm",
+          "param:inner_d": "10",
+          "param:inner_p": "2",
+          "param:outer_d": "14",
+          "param:outer_p": "2.5"
+        },
+        "reply": "short"
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "GL36in-GL45out-H20"
+      }
+    }
+  ]
+}
