@@ -33,6 +33,15 @@ Moved to their own repo: https://github.com/gundestrup/awtrix-blocks-flow
 - [Berry app API](references/awtrix-api.md)
 - [Skill for writing apps](SKILL.md)
 
+### Source and license of these two files
+`SKILL.md` and `references/awtrix-api.md` are not mine. They are copied from
+[awtrix-ng](https://github.com/Blueforcer/awtrix-ng) ([skill](https://github.com/Blueforcer/awtrix-ng/tree/main/skills/awtrix-berry-app),
+[API reference](https://github.com/Blueforcer/awtrix-ng/blob/main/docs/examples/berry-app-system-prompt.md))
+and may only be used and shared for noncommercial purposes, under the
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+
+Required Notice: Copyright © Stephan Mühl (Blueforcer) https://github.com/Blueforcer/awtrix-ng
+
 ## Upstream
 - Firmware: https://github.com/Blueforcer/awtrix-ng
 - Icon editor: https://github.com/piskelapp/piskel
