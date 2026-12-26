@@ -1,0 +1,48 @@
+id: '1798287979743'
+alias: Awtrix Elpris
+description: Electricity price for the next 12 hours as bars on the AWTRIX NG watch. Green is at least 10 % under the average of those hours, red at least 15 % over, orange in between. Follows input_boolean.awtrix.
+triggers:
+- trigger: state
+  entity_id: input_boolean.awtrix
+  to: 'off'
+  id: 'off'
+- trigger: state
+  entity_id: input_boolean.awtrix
+  to: 'on'
+- trigger: state
+  entity_id: sensor.elpriser_dk2_radius_pris_nu
+- trigger: time_pattern
+  minutes: "/5"
+  seconds: '10'
+conditions:
+- condition: not
+  conditions:
+  - condition: state
+    entity_id: sensor.kokken_awtrix_ng_mqtt_prefix
+    state:
+    - unavailable
+    - unknown
+actions:
+- variables:
+    topic: "{{ states('sensor.kokken_awtrix_ng_mqtt_prefix') }}/cmd/apps/pushed/elpriser"
+- choose:
+  - conditions:
+    - condition: trigger
+      id: 'off'
+    sequence:
+    - action: mqtt.publish
+      data:
+        topic: "{{ topic }}"
+        payload: ''
+  - conditions:
+    - condition: state
+      entity_id: input_boolean.awtrix
+      state: 'on'
+    - condition: template
+      value_template: "{{ (state_attr('sensor.elpriser_dk2_radius_pris_nu', 'forecast') or []) | count > 0 }}"
+    sequence:
+    - action: mqtt.publish
+      data:
+        topic: "{{ topic }}"
+        payload: "{% set ns = namespace(p=[]) %}{% for e in state_attr('sensor.elpriser_dk2_radius_pris_nu', 'forecast') %}{% if as_datetime(e.end) > now() and ns.p | count < 12 %}{% set ns.p = ns.p + [e.value | float] %}{% endif %}{% endfor %}{% set top = [ns.p | max, 0.01] | max %}{% set avg = ns.p | sum / ns.p | count %}{% set d = namespace(c=[]) %}{% for v in ns.p %}{% set h = [[(v / top * 8) | round(0) | int, 1] | max, 8] | min %}{% set col = '#00FF00' if v < avg * 0.9 else ('#FF0000' if v > avg * 1.15 else '#FFB000') %}{% set d.c = d.c + [['rectFill', 9 + 2 * loop.index0, 8 - h, 1, h, col]] %}{% endfor %}{{ {'icon': 'electricitymeter', 'draw': d.c, 'lifetimeMs': 5400000, 'lifetimeExpiry': 'remove'} | tojson }}"
+mode: queued
